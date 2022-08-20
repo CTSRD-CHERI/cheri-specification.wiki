@@ -23,6 +23,7 @@ Also right now, C casts between pointers and integers are lowered by...
 * in purecap, using `CGetAddr` and `CIncOffset` with `cnull` source.
 In both cases, `CGetAddr` and `CSetAddr` are used when performing arithmetic on a capability address yielding a capability result.
 This lowering is compatible with split register files, as it does not exploit the as-integer aliases.
+(Playing in compiler-explorer: https://cheri-compiler-explorer.cl.cam.ac.uk/z/WsoY17 )
 
 And now let's pry things apart:
 
