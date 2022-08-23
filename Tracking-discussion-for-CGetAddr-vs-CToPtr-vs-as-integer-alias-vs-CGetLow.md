@@ -30,6 +30,10 @@ And now let's pry things apart:
 1. If we split the register file, then as-integer operations are no longer possible, so an explicit opcode is needed, but at the moment `CGetAddr` can serve that role fine.
 
 2. If we have a TBI-like scheme that is common between integer pointers and capability pointers, such as MTE/SSM/ADI flavored techniques, then `CToPtr` and `CGetAddr` should pass these bits through for use by the integer-authority memory instructions.  `CGetAddr` is then a bit of a misnomer, but so it goes.
+  In particular, conventional architectures expose pointers as two-to-some-power-of-two-sized integers because that's the only thing that you can store with natural alignment.
+  In a CHERI (and TIB) system, the address is no longer the whole pointer and so we have no requirement that the address is even an integer multiple of bytes.
+  Most systems with virtual memory have less than a 64-bit address space, with 48 and 59 bits being common sizes.
+  We could have more efficient capability encodings if we were to restrict the size of the address field to the virtual address-space size, which would also make non-canonical addresses impossible to create by construction.
 
 3. If we instead explicitly use a smaller address space and reclaim bits in the capability encoding for things beyond the ken of integer pointers (say, additional permission bits or an architecture without non-CHERI MTE), then, I think, `CToPtr` and `CGetAddr` should ignore these bits and sign-extend the narrower address space projection to a full machine word.
 
